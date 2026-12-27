@@ -1,6 +1,6 @@
 # Kiki Blog 发布
 
-只更新现有的 kikiblog 服务。使用已经接通 Google Cloud 的 Antigravity 远程 Apps 环境。保持 Starter Tier、现有区域、访问方式与自定义网址。没有免费授权则停止。不要开启计费、修改 IAM 或更换域名。
+只更新现有的 kikiblog 服务。使用已有 Google Cloud 授权的 Antigravity 网页远程环境，在 Overview 里打开 Terminal，直接在其中运行 gcloud，不需要云端聊天模型。保持 Starter Tier、现有区域、访问方式与自定义网址。没有免费授权则停止。不要开启计费、修改 IAM 或更换域名。
 
 1. 在独立工作目录检出明确的提交，确认是 aa339519589-cpu/kikiblog-site。服务所需文件已随仓库提供，直接上传，勿带本地凭据。更新文章通常只需将目录推到 main。
 2. 沿用原插件的已授权会话执行以下步骤。免费 Firestore Native 库 ID 是 kikiblog，已有免费硬限额及拒绝客户端直接访问的规则。沿用运行身份的 ADC，勿在浏览器放管理凭据。

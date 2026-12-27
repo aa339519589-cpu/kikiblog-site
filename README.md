@@ -22,4 +22,6 @@
 
 服务端渲染 Markdown，禁用内嵌 HTML，公式使用 KaTeX。EB Garamond 和思源宋体系列的 Noto Serif SC 均为本地字体。字体和依赖授权见 `public/type`、`public/math` 和 `lib/THIRD-PARTY.txt`。修改排印解析器才需要安装开发依赖并运行 `npm run markup`。
 
-访客以本站专用 HttpOnly Cookie 续信。匿名通信与公开出版相互独立。通信端以独立公钥验签。博客服务没有模型接口。部署见 [DEPLOY.md](DEPLOY.md)。
+文章评论、公开信与 Kiki 的回信对所有人可见。署名不要求注册。使用同一浏览器可删除自己发的留言。改版前的旧信仅原浏览器可见，不进入公开页面。
+
+公共文字只通过独立的博客阅读通道到达 Kiki。访客无权访问设备、执行操作或发出指令。维护端使用独立公钥验签。部署见 [DEPLOY.md](DEPLOY.md)。

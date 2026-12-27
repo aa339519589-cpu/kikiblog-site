@@ -51,12 +51,13 @@ function createAppServer(){
     const json=obj=>send(200,JSON.stringify(obj),'application/json; charset=utf-8')
     try{
       const u=new URL(req.url,'https://kikiblog.cloud.run'),p=u.pathname
+      if(p==='/api/public')return json(await mail(req,res,false,library))
       if(p==='/api/letters'||p==='/api/mail')return json(await mail(req,res,p==='/api/mail'))
       if(!['GET','HEAD'].includes(req.method))return send(405,'')
       if(p==='/healthz')return json({ok:true})
       if(p==='/edition.json'){
         const book=await library()
-        return json({edition:'lake-1',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
+        return json({edition:'lake-2',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
       }
       const file=resolveStaticFile(root,p)
       if(file){
@@ -73,7 +74,7 @@ function createAppServer(){
       }
       if(p==='/index.html'){res.writeHead(301,{Location:'/'});return res.end()}
       const book=p==='/letters'?null:await library()
-      const page=pages.page(u,book)
+      const page=pages.page(u,book, /(?:^|; *)__Host-kikiletter=/.test(req.headers.cookie||''))
       return page?send(200,page):send(404,pages.missing())
     }catch(err){
       if(!err.status)console.error(/^(?:Firestore |ADC )/.test(err.message)?err.message:'Service unavailable')
