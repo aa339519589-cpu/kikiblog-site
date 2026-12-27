@@ -57,7 +57,7 @@ function createAppServer(){
       if(p==='/healthz')return json({ok:true})
       if(p==='/edition.json'){
         const book=await library()
-        return json({edition:'paper-3',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
+        return json({edition:'paper-5',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
       }
       const file=resolveStaticFile(root,p)
       if(file){
