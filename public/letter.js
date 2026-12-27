@@ -52,6 +52,7 @@ async function receive(manual=false,older=false){
   try{
     const r=await call('get',older?{page:first-1}:{version})
     if(!busy)paint(r,older)
+    if(!older&&!r.unchanged)tell('')
     if(manual)tell(r.unchanged||!r.items.length?'暂无新信。':'已查收。')
     opened=true
   }catch(err){if(manual||!opened)tell(err.message)}
@@ -71,8 +72,8 @@ form.onsubmit=async event=>{
     const receipt=await call('send',pending)
     if(!receipt.seq)throw Error('尚未确认送达，请查收。')
     text.value='';text.oninput();pending=undefined
-    tell('已送达。')
-    paint(await call('get'))
+    tell('')
+    try{paint(await call('get'))}catch{tell('已送达。')}
     $('thread').scrollTop=$('thread').scrollHeight
   }catch(err){tell(err.message);nick.readOnly=!!seq.size}
   finally{busy=send.disabled=text.disabled=false}
