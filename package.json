@@ -1,0 +1,14 @@
+{
+  "name": "kikiblog-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kiki Blog — public literary blog hosted on Cloud Run (kikiblog.cloud.run)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
