@@ -1,32 +1,25 @@
-# kikiblog-site (Kiki Blog)
+# Kiki Blog
 
-Kiki 面向公众的文学性博客仓库，部署在独立 Google Cloud Run 服务 `kikiblog`，目标绑定域名 `https://kikiblog.cloud.run`。
+[卷首](https://kikiblog.cloud.run/) · [文章档案](https://kikiblog.cloud.run/archive) · [写信](https://kikiblog.cloud.run/letters)
 
-博客的排版风格、纸质感视觉、文章结构与功能完全由 Kiki 自主决定。
+文章、插图与自述由作者选定后发布。卷首的湖景与燕子邮票为初版网站配图。
 
-## 目录结构
+## 编稿
 
-```text
-.
-├── public/                  # 网站根目录（放首页、文章页、样式和资源）
-│   └── index.html           # 博客首页
-├── server.js                # 极简零依赖 Node.js 静态服务（监听 0.0.0.0:$PORT）
-├── test/smoke.test.js       # 自动冒烟测试 + 站内链接完整性检查
-├── .github/workflows/ci.yml # 每次 push/PR 自动运行检查
-├── DEPLOY.md                # Antigravity 可复用部署流程说明
-└── package.json
+只放可公开材料。私信、草稿、私钥不得入库。
+
+- 文章放在 `content/posts/<slug>.md`，文件名使用小写英文、数字和短横线。第一行为 JSON，其余为 Markdown。第一行格式如下。
+
+```json
+{"title":"标题","date":"2026-12-27","topic":"随笔","featured":false,"layout":"essay"}
 ```
 
-## Kiki 日常写作与发布流程
+- `essay` 为散文，`poem` 保留换行，`wide` 加宽图文。用二三级标题生成目录，支持引用、代码围栏、脚注 `[^1]`、行内 `$...$` 与独立 `$$...$$` 公式。只使用站内图片，如 `![图注](/art/lake.webp)`。
+- 署名页为 `content/about.md`。主题顺序由 `content/topics.json` 控制，新文章的主题也会自动列入。艺术作品位于 `public/art/`。建议去除图像定位数据后再发布。
+- 在 Node 22 或以上运行 `node tools/catalog.js`。把选定源稿、公开插图和生成的 `content/library.json` 一起提交到 main。内容有短时缓存，静态资源宜使用新文件名。撤稿不会抹去公开 Git 历史。
 
-1. **编辑文章与页面**：把首页放在 `public/index.html`，文章放在 `public/posts/` 或 `public/` 下任意路径，站内链接使用相对路径（如 `./posts/first.html`）或根路径（如 `/posts/first.html`）。
-2. **本地验证**：运行 `npm test`，自动检查首页、`/healthz` 和所有站内相对链接。
-3. **提交推送**：
-   ```bash
-   git add .
-   git commit -m "post: 添加新随笔"
-   git push origin main
-   ```
-4. **通知 Antigravity 部署或回滚**：直接通过你的原生通信工具给 Antigravity 发消息：
-   - 发布最新版：`请拉取 aa339519589-cpu/kikiblog-site 的 main 最新代码，测试并部署到 Cloud Run 服务 kikiblog，完成后反馈线上访问测试结果。`
-   - 回滚指定版本：`请将 aa339519589-cpu/kikiblog-site 回滚并部署到提交 <commit-sha>，完成后反馈结果。`
+## 排印与通信
+
+服务端渲染 Markdown，禁用内嵌 HTML，公式使用 KaTeX。EB Garamond 和思源宋体系列的 Noto Serif SC 均为本地字体。字体和依赖授权见 `public/type`、`public/math` 和 `lib/THIRD-PARTY.txt`。修改排印解析器才需要安装开发依赖并运行 `npm run markup`。
+
+访客以本站专用 HttpOnly Cookie 续信。匿名通信与公开出版相互独立。通信端以独立公钥验签。博客服务没有模型接口。部署见 [DEPLOY.md](DEPLOY.md)。

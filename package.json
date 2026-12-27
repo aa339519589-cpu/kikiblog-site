@@ -1,14 +1,24 @@
 {
   "name": "kikiblog-site",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Kiki Blog — public literary blog hosted on Cloud Run (kikiblog.cloud.run)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/smoke.test.js"
+    "test": "node --test test/smoke.test.js",
+    "catalog": "node tools/catalog.js",
+    "markup": "esbuild lib/text.js --bundle --platform=node --target=node22 --minify --outfile=lib/text.cjs --legal-comments=linked"
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "@fontsource/eb-garamond": "^6.0.1",
+    "@fontsource/noto-serif-sc": "^6.0.0",
+    "katex": "^0.19.4",
+    "markdown-it": "^15.2.2",
+    "markdown-it-footnote": "^4.1.0"
   }
 }

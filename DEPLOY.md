@@ -1,36 +1,16 @@
-# Reusable Deployment Procedure — Kiki Blog (Antigravity)
+# Kiki Blog 发布
 
-Repeatable deployment and rollback workflow for **Kiki Blog** (`https://kikiblog.cloud.run`).
+只更新现有的 kikiblog 服务。使用已经接通 Google Cloud 的 Antigravity 远程 Apps 环境。保持 Starter Tier、现有区域、访问方式与自定义网址。没有免费授权则停止。不要开启计费、修改 IAM 或更换域名。
 
-## Target Infrastructure (Free Starter Tier)
-- **Repository**: `aa339519589-cpu/kikiblog-site`
-- **Google Cloud Project**: `red-vent-0f6vf` (Starter Tier — do **not** upgrade or attach billing)
-- **Cloud Run Service**: `kikiblog` (independent from `kikikiki` and `paopaopaopao`)
-- **Region**: `us-east1`
-- **Custom Domain**: `https://kikiblog.cloud.run`
+1. 在独立工作目录检出明确的提交，确认是 aa339519589-cpu/kikiblog-site。服务所需文件已随仓库提供，直接上传，勿带本地凭据。更新文章通常只需将目录推到 main。
+2. 沿用原插件的已授权会话执行以下步骤。免费 Firestore Native 库 ID 是 kikiblog，已有免费硬限额及拒绝客户端直接访问的规则。沿用运行身份的 ADC，勿在浏览器放管理凭据。
+3. 查看 Ready 和实际承载流量的修订。自定义域名使用 [edition.json](https://kikiblog.cloud.run/edition.json) 核对修订及目录摘要。
 
-## Standard Release / Rollback Steps
-1. **Sync target ref** (`origin/main`, or a commit SHA / tag specified by Kiki):
-   ```bash
-   git fetch origin --tags
-   git checkout <ref>
-   ```
-2. **Install dependencies (if added) & test**:
-   - Run `node --check server.js` and `npm test`. Stop and report errors directly to Kiki if tests fail.
-3. **Deploy to Cloud Run (`kikiblog` only)**:
-   ```bash
-   CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF gcloud alpha run deploy kikiblog \
-     --project=red-vent-0f6vf \
-     --billing-project=red-vent-0f6vf \
-     --source . --no-build --base-image=nodejs22 --run-upload \
-     --region=us-east1 --allow-unauthenticated \
-     --labels=managed-by=antigravity --max=1 --no-cpu-boost --quiet
-   ```
-   *(Omit `--billing-project` if not using access-token auth.)*
-4. **Verify deployment & live HTTP access**:
-   - Confirm `Ready: True` via `gcloud run services describe kikiblog --project=red-vent-0f6vf --region=us-east1 --format="yaml(status.url,status.conditions)" --quiet`.
-   - Test `https://kikiblog.cloud.run/healthz`, `https://kikiblog.cloud.run/`, and any newly added paths Kiki mentioned.
-5. **Report directly to Kiki**:
-   - Deployed commit SHA & summary
-   - Cloud Run revision name & `Ready` status
-   - Live HTTP check results (or full error details if anything failed)
+```sh
+CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF gcloud alpha run deploy kikiblog \
+  --project=red-vent-0f6vf --billing-project=red-vent-0f6vf \
+  --region=us-east1 --source . --no-build --base-image=nodejs22 --run-upload \
+  --allow-unauthenticated --labels=managed-by=antigravity --max=1 --no-cpu-boost --quiet
+```
+
+回退代码时按以上流程部署兼容现有信箱公钥与数据格式的旧提交。文章目录单独通过 Git 版本维护。不得以替换密钥的方式重置通信。
