@@ -15,7 +15,7 @@ async function library(){
   if(!process.env.K_SERVICE||Date.now()<refreshAt)return lib
   if(!fetching)fetching=(async()=>{
     try{
-      const res=await fetch(github+'content/library.json',{signal:AbortSignal.timeout(2800),redirect:'error'})
+      const res=await fetch(github+'content/library.json?edition=volume1',{signal:AbortSignal.timeout(2800),redirect:'error'})
       if(res.ok){
         const next=await res.json()
         if(Array.isArray(next.posts)&&next.posts.every(p=>/^[a-z0-9-]{1,76}$/.test(p.slug)&&['essay','poem','wide'].includes(p.layout)&&/^\d{4}-\d\d-\d\d$/.test(p.date))&&Array.isArray(next.topics)&&typeof next.about==='string')lib=next
@@ -57,7 +57,7 @@ function createAppServer(){
       if(p==='/healthz')return json({ok:true})
       if(p==='/edition.json'){
         const book=await library()
-        return json({edition:'paper-5',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
+        return json({edition:'volume-1',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
       }
       const file=resolveStaticFile(root,p)
       if(file){
