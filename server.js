@@ -57,7 +57,7 @@ function createAppServer(){
       if(p==='/healthz')return json({ok:true})
       if(p==='/edition.json'){
         const book=await library()
-        return json({edition:'lake-2',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
+        return json({edition:'paper-3',revision:process.env.K_REVISION||'local',library:digest(JSON.stringify(book)),count:book.posts.length})
       }
       const file=resolveStaticFile(root,p)
       if(file){
@@ -78,7 +78,7 @@ function createAppServer(){
       return page?send(200,page):send(404,pages.missing())
     }catch(err){
       if(!err.status)console.error(/^(?:Firestore |ADC )/.test(err.message)?err.message:'Service unavailable')
-      send(err.status||503,'{}','application/json')
+      send(err.status||503,JSON.stringify({field:err.field}),'application/json')
     }
   })
 }
